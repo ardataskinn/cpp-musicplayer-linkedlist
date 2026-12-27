@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Çalma Listesi Yöneticisi</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="logo">♫</span>
+        <div>
+          <h1>Çalma Listesi Yöneticisi</h1>
+          <p>C++ bağlı liste — her işlemin yanında ? ile kaynak kodu</p>
+        </div>
+      </div>
+      <div class="stats" id="globalStats"></div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar">
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>Listeler</span>
+            <button type="button" class="help-btn" data-help="nodeStructure" title="Bağlı liste yapısı">?</button>
+          </h2>
+          <div class="playlist-tabs" id="playlistTabs"></div>
+          <div class="btn-stack">
+            <div class="btn-with-help">
+              <button type="button" class="btn primary" id="btnNewEmpty">+ Boş liste</button>
+              <button type="button" class="help-btn" data-help="defaultCtor">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnNewSeed">+ Örnek liste</button>
+              <button type="button" class="help-btn" data-help="vectorCtor">?</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">Şarkı ekle</h2>
+          <form id="songForm" class="song-form">
+            <label>ID <input type="number" id="songId" required /></label>
+            <label>Başlık <input type="text" id="songTitle" required /></label>
+            <label>Sanatçı <input type="text" id="songArtist" required /></label>
+            <label>Süre (sn) <input type="number" id="songDuration" min="1" required /></label>
+            <div class="btn-with-help full">
+              <button type="submit" class="btn primary grow">+= Şarkı ekle</button>
+              <button type="button" class="help-btn" data-help="appendSong">?</button>
+            </div>
+          </form>
+        </section>
+      </aside>
+
+      <section class="content">
+        <div class="playlist-header" id="activeMeta"></div>
+        <ul class="song-list" id="songList"></ul>
+        <p class="empty-msg" id="emptyMsg">Bir liste seçin veya yeni liste oluşturun.</p>
+      </section>
+
+      <aside class="actions">
+        <section class="panel">
+          <h2 class="panel-title">İşlemler</h2>
+
+          <div class="action-group">
+            <label>Başka listeden ekle</label>
+            <div class="action-row">
+              <select id="mergeSource"></select>
+              <div class="btn-with-help">
+                <button type="button" class="btn" id="btnAppendPlaylist">+=</button>
+                <button type="button" class="help-btn" data-help="appendPlaylist">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <label>ID ile sil (-=)</label>
+            <div class="action-row">
+              <input type="number" id="removeId" placeholder="Şarkı ID" />
+              <div class="btn-with-help">
+                <button type="button" class="btn danger" id="btnRemoveId">-=</button>
+                <button type="button" class="help-btn" data-help="removeById">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <label>insertAt (formdaki şarkı)</label>
+            <div class="action-row">
+              <input type="number" id="insertIndex" min="0" placeholder="İndeks" />
+              <div class="btn-with-help">
+                <button type="button" class="btn" id="btnInsertAt">Ekle</button>
+                <button type="button" class="help-btn" data-help="insertAt">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <label>deleteAt</label>
+            <div class="action-row">
+              <input type="number" id="deleteIndex" min="0" placeholder="İndeks" />
+              <div class="btn-with-help">
+                <button type="button" class="btn danger" id="btnDeleteAt">Sil</button>
+                <button type="button" class="help-btn" data-help="deleteAt">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="action-group">
+            <label>Fermuar birleşim (+)</label>
+            <div class="action-row">
+              <select id="zipperTarget"></select>
+              <div class="btn-with-help">
+                <button type="button" class="btn primary" id="btnZipper">+</button>
+                <button type="button" class="help-btn" data-help="zipper">?</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-stack">
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnReverse">! Ters çevir</button>
+              <button type="button" class="help-btn" data-help="reverse">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnCopy">Kopya oluştur</button>
+              <button type="button" class="help-btn" data-help="copyCtor">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnAssign">= Kopyala ata</button>
+              <button type="button" class="help-btn" data-help="copyAssign">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnMove">Move ata</button>
+              <button type="button" class="help-btn" data-help="moveAssign">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn" id="btnMoveCtor">Move ctor</button>
+              <button type="button" class="help-btn" data-help="moveCtor">?</button>
+            </div>
+            <div class="btn-with-help">
+              <button type="button" class="btn danger" id="btnDeletePlaylist">Listeyi sil</button>
+              <button type="button" class="help-btn" data-help="destructor">?</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel">
+          <h2 class="panel-title">
+            <span>Karşılaştır</span>
+            <button type="button" class="help-btn" data-help="equals">?</button>
+          </h2>
+          <select id="compareTarget"></select>
+          <div class="compare-grid">
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp="==">==</button><button type="button" class="help-btn sm" data-help="equals">?</button></div>
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp="!=">!=</button></div>
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp="<">&lt;</button><button type="button" class="help-btn sm" data-help="durationCompare">?</button></div>
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp=">">&gt;</button></div>
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp="<=">&lt;=</button></div>
+            <div class="btn-with-help"><button type="button" class="btn sm grow" data-cmp=">=">&gt;=</button></div>
+          </div>
+          <div class="btn-with-help full top-gap">
+            <button type="button" class="btn grow" id="btnTotalDuration">() Toplam süre</button>
+            <button type="button" class="help-btn" data-help="totalDuration">?</button>
+          </div>
+          <div class="btn-with-help full">
+            <button type="button" class="btn grow" id="btnIndexAccess">[] İndeks oku</button>
+            <button type="button" class="help-btn" data-help="indexAccess">?</button>
+          </div>
+          <div class="result-box" id="compareResult">Sonuç burada görünür</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div class="modal-overlay hidden" id="codeModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <header class="modal-header">
+        <div>
+          <h3 id="modalTitle">Implementasyon</h3>
+          <span class="modal-file" id="modalFile"></span>
+        </div>
+        <button type="button" class="modal-close" id="modalClose" aria-label="Kapat">×</button>
+      </header>
+      <pre class="code-block"><code id="modalCode"></code></pre>
+      <footer class="modal-footer">
+        <span class="modal-note">Gerçek C++ kaynağı: playlist_yoneticisi/Playlist.cpp · Playlist.h</span>
+      </footer>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="codeSnippets.js"></script>
+  <script src="playlistModel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -12,7 +12,11 @@ $(TARGET): $(SRCS) Playlist.h
 run: $(TARGET)
 	./$(TARGET)
 
+ui:
+	@echo "Arayüz: http://localhost:8765/ui/"
+	@cd "$(CURDIR)" && python3 -m http.server 8765
+
 clean:
 	rm -f $(TARGET)
 
-.PHONY: all run clean
+.PHONY: all run ui clean
